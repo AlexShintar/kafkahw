@@ -1,4 +1,6 @@
-# HW3 Транзакции
+# otus-kafka-2025-05-shintar
+
+## Домашнее задание 3
 
 ## Условие задачи
 Запустить Kafka и создать два топика: `topic1` и `topic2`.
@@ -35,6 +37,8 @@ mvn -q -DskipTests package
 java -cp target/hw3-0.0.1-SNAPSHOT.jar ru.otus.hw.TransactionalProducerApp
 ```
 
+![hw3_1.png](hw3_1.png)
+
 ### 4) Консюмер (`read_committed`)
 ```bash
 java -cp target/hw3-0.0.1-SNAPSHOT.jar ru.otus.hw.TransactionalConsumerApp
@@ -47,14 +51,5 @@ java -cp target/hw3-0.0.1-SNAPSHOT.jar ru.otus.hw.TransactionalConsumerApp
 - Отменённая транзакция: **4 сообщения** (2 → `topic1`, 2 → `topic2`), **не видны** для `read_committed`.
 - Консюмер выведет **ровно 10 сообщений** только из первой транзакции.
 
-Фрагмент логов консюмера:
-```
-╔══════════════════════════════════════════════════════╗
-║  ИТОГО получено сообщений: 10                        ║
-║                                                      ║
-║  Ожидалось: 10 (5+5 из первой транзакции)            ║
-║  Aborted сообщения (2+2) НЕ получены                 ║
-╚══════════════════════════════════════════════════════╝
-```
-
+![hw3_2.png](hw3_2.png)
 ---
