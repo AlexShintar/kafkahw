@@ -1,0 +1,22 @@
+{
+  "name": "pg-customers-connector-hw6",
+  "config": {
+    "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+    "tasks.max": "1",
+    "database.hostname": "postgres-hw6",
+    "database.port": "5432",
+    "database.user": "debezium",
+    "database.password": "debezium",
+    "database.dbname": "testdb",
+    "topic.prefix": "pg",
+    "slot.name": "debezium_slot_hw6",
+    "plugin.name": "pgoutput",
+    "publication.name": "dbz_publication",
+    "publication.autocreate.mode": "disabled",
+    "snapshot.mode": "initial",
+    "tombstones.on.delete": "false",
+    "decimal.handling.mode": "string",
+    "schema.include.list": "public",
+    "table.include.list": "public.customers"
+  }
+}
